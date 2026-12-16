@@ -28,6 +28,24 @@ import certScalerJava from '../assets/certificates/Java.jpg'
 // DSA & Training Certifications
 import certLpuDsa from '../assets/certificates/DSA certificate_page-0001.jpg'
 import certCProg from '../assets/certificates/C.jpg'
+import certSystemDesign from '../assets/certificates/System design.png'
+
+const systemDesignCerts = [
+  {
+    title: 'Software Architecture & System Design',
+    issuer: 'Software Architecture Academy',
+    platform: 'sysdesai.com',
+    issueDate: 'December 6, 2026',
+    credentialId: 'ovUSrqMXbaph',
+    lessons: 131,
+    icon: <HiBadgeCheck className="text-2xl text-purple-400" />,
+    image: certSystemDesign,
+    desc: 'Successfully completed all 131 lessons of the Software Architecture & System Design course, covering scalability, distributed systems and software architecture principles.',
+    skills: ['System Design', 'Software Architecture', 'Scalability', 'Distributed Systems'],
+    color: 'from-purple-500 to-indigo-500',
+    bg: 'bg-purple-500/10'
+  }
+]
 
 const cybersecurityCerts = [
   {
@@ -209,6 +227,42 @@ export default function Certifications() {
         </motion.div>
 
         <div className="space-y-16">
+          {/* Software Development & System Design */}
+          <div>
+            <h3 className="text-xl font-display font-bold text-white mb-6 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-neon-purple animate-pulse" />
+              Software Development &amp; System Design
+            </h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {systemDesignCerts.map((c, i) => (
+                <motion.div key={c.title} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: (i % 3) * 0.1 }} className="glass-card glow-border group overflow-hidden flex flex-col h-full">
+                  <div className={`h-1 bg-gradient-to-r ${c.color}`} />
+                  <div className="p-6 flex flex-col flex-1">
+                    <button type="button" className="overflow-hidden rounded-lg mb-4 cursor-zoom-in relative group/img w-full" onClick={() => setSelectedImage(c.image)} aria-label={`View ${c.title} certificate`}>
+                      <img src={c.image} alt={c.title} className="w-full h-40 object-contain rounded-lg" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                        <svg className="w-8 h-8 text-white drop-shadow-md group-hover/img:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" /></svg>
+                      </div>
+                    </button>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className={`w-12 h-12 rounded-xl ${c.bg} flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>{c.icon}</div>
+                      <div>
+                        <h4 className="text-base font-display font-bold text-white group-hover:text-neon-blue transition-colors leading-snug">{c.title}</h4>
+                        <div className="flex items-center gap-1 mt-0.5"><HiBadgeCheck className="text-neon-blue text-xs" /><span className="text-xs text-slate-400 font-medium">{c.issuer} · {c.platform}</span></div>
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-400 leading-relaxed">{c.desc}</p>
+                    <p className="text-xs text-slate-400 mt-3">Issued {c.issueDate} · {c.lessons} lessons<br />Credential ID: {c.credentialId}</p>
+                    <button type="button" onClick={() => setSelectedImage(c.image)} className="text-xs text-neon-blue hover:text-white transition-colors text-left mt-4">View Certificate</button>
+                    <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-white/5">
+                      {c.skills.map((skill) => <span key={skill} className="px-2 py-0.5 text-[10px] font-mono text-slate-300 bg-white/5 border border-white/5 rounded-md">{skill}</span>)}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
           {/* Cybersecurity Certifications */}
           <div>
             <h3 className="text-xl font-display font-bold text-white mb-6 flex items-center gap-2">
