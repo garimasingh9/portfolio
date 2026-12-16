@@ -5,6 +5,7 @@ import { HiMenuAlt3, HiX, HiOutlineEye, HiOutlineDownload, HiChevronDown } from 
 const navLinks = [
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
+  { name: 'Coding Profiles', href: '#coding-profiles' },
   { name: 'Projects', href: '#projects' },
   { name: 'Education', href: '#education' },
   { name: 'Certifications', href: '#certifications' },
@@ -15,9 +16,19 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50)
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+      let active = ''
+      for (const link of navLinks) {
+        const section = document.querySelector(link.href)
+        if (section && section.getBoundingClientRect().top <= 120) active = link.href
+      }
+      setActiveSection(active)
+    }
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -25,7 +36,7 @@ export default function Navbar() {
   const scrollTo = (href) => {
     setMobileOpen(false)
     const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   }
 
   return (
@@ -41,16 +52,17 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Empty spacer to maintain layout balance */}
-        <div className="w-12 h-12 shrink-0 md:hidden" />
-        <div className="hidden md:block w-12 h-12 shrink-0" />
+        <div className="w-12 h-12 shrink-0 lg:hidden" />
+        <div className="hidden lg:block w-12 h-12 shrink-0" />
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7">
           {navLinks.map((link) => (
             <button
               key={link.name}
               onClick={() => scrollTo(link.href)}
-              className="nav-link text-sm font-medium tracking-wide"
+              aria-current={activeSection === link.href ? 'location' : undefined}
+              className={`nav-link text-sm font-medium tracking-wide whitespace-nowrap ${activeSection === link.href ? '!text-neon-blue after:!w-full' : ''}`}
             >
               {link.name}
             </button>
@@ -101,8 +113,9 @@ export default function Navbar() {
         {/* Mobile Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-2xl text-slate-300 hover:text-neon-blue transition-colors"
+          className="lg:hidden text-2xl text-slate-300 hover:text-neon-blue transition-colors"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <HiX /> : <HiMenuAlt3 />}
         </button>
@@ -114,14 +127,15 @@ export default function Navbar() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="md:hidden bg-dark-900/95 backdrop-blur-xl border-b border-white/5"
+          className="lg:hidden bg-dark-900/95 backdrop-blur-xl border-b border-white/5 max-h-[calc(100vh-4rem)] overflow-y-auto"
         >
           <div className="px-6 py-6 flex flex-col gap-4">
             {navLinks.map((link) => (
               <button
                 key={link.name}
                 onClick={() => scrollTo(link.href)}
-                className="text-left text-slate-300 hover:text-neon-blue transition-colors text-base font-medium"
+                aria-current={activeSection === link.href ? 'location' : undefined}
+                className={`text-left hover:text-neon-blue transition-colors text-base font-medium ${activeSection === link.href ? 'text-neon-blue' : 'text-slate-300'}`}
               >
                 {link.name}
               </button>
