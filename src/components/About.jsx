@@ -84,9 +84,9 @@ export default function About() {
                   <div className="text-2xl font-bold gradient-text">5+</div>
                   <div className="text-sm text-slate-500 mt-1">Projects</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold gradient-text">100+</div>
-                  <div className="text-sm text-slate-500 mt-1">DSA Problems</div>
+                <div className="text-center min-w-0">
+                  <div className="text-2xl font-bold gradient-text">3+</div>
+                  <div className="text-sm text-slate-500 mt-1 break-words">Programming Languages</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold gradient-text">10+</div>
