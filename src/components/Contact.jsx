@@ -109,9 +109,9 @@ export default function Contact() {
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Info */}
           <motion.div initial={{ opacity: 0, x: -40 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.7, delay: 0.2 }}>
-            <h3 className="text-2xl font-display font-bold text-white mb-6">Let&apos;s build something amazing together</h3>
+            <h3 className="text-2xl font-display font-bold text-white mb-6">Let&apos;s Connect &amp; <span className="text-neon-blue">Build Together</span></h3>
             <p className="text-slate-400 leading-relaxed mb-8">
-              I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of something meaningful. Feel free to reach out!
+              I&apos;m open to software development opportunities, internships and technical collaborations. I&apos;m passionate about building meaningful software solutions, learning from experienced engineering teams and contributing to real-world projects. Let&apos;s connect and explore how we can work together.
             </p>
             <div className="space-y-4">
               {contactInfo.map((item) => {
@@ -123,7 +123,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => handleLinkClick(e, item.href, item.label)}
-                    className="flex items-center gap-4 p-4 rounded-xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-neon-blue/20 transition-all group"
+                    className="relative z-10 flex items-center gap-4 p-4 rounded-xl border border-neon-blue/20 bg-dark-700/95 hover:bg-dark-600/95 hover:border-neon-blue/40 transition-all group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center text-neon-blue group-hover:scale-110 transition-transform">
                       {item.icon}
