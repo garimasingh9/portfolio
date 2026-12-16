@@ -5,7 +5,7 @@ import {
   SiReact, SiJavascript, SiTypescript, SiHtml5, SiCss, SiSpringboot, SiTailwindcss,
   SiHibernate, SiMongodb, SiPostgresql, SiMysql, SiH2Database, SiSpringsecurity,
   SiJsonwebtokens, SiJunit5, SiJest, SiDocker, SiGit, SiGithub, SiPostman, SiSwagger,
-  SiLinux, SiKalilinux
+  SiLinux, SiKalilinux, SiSplunk
 } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
 import { 
