@@ -2,13 +2,16 @@ import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { HiOutlineLightningBolt, HiOutlineAcademicCap, HiOutlineTerminal } from 'react-icons/hi'
 import { 
-  SiReact, SiPython, SiJavascript, SiHtml5, SiSpringboot, SiWireshark, SiTailwindcss,
-  SiHibernate, SiBootstrap, SiMongodb, SiPostgresql, SiNodedotjs, SiGit, SiDocker,
-  SiLinux, SiKalilinux, SiBurpsuite, SiSplunk, SiMetasploit
+  SiReact, SiJavascript, SiTypescript, SiHtml5, SiCss, SiSpringboot, SiTailwindcss,
+  SiHibernate, SiMongodb, SiPostgresql, SiMysql, SiH2Database, SiSpringsecurity,
+  SiJsonwebtokens, SiJunit5, SiJest, SiDocker, SiGit, SiGithub, SiPostman, SiSwagger,
+  SiLinux, SiKalilinux
 } from 'react-icons/si'
+import { VscVscode } from 'react-icons/vsc'
 import { 
-  FaJava, FaShieldAlt, FaProjectDiagram, FaServer, FaCogs,
-  FaDatabase, FaNetworkWired, FaLock, FaCube, FaLaptop, FaTerminal
+  FaJava, FaShieldAlt, FaProjectDiagram, FaServer, FaCogs, FaDatabase,
+  FaNetworkWired, FaLock, FaCube, FaLaptop, FaTerminal, FaCode, FaAws,
+  FaCodeBranch, FaCloud, FaWindows, FaLightbulb, FaComments, FaUsers, FaClock
 } from 'react-icons/fa'
 
 const coreStrengths = [
@@ -32,50 +35,99 @@ const coreStrengths = [
   },
 ]
 
-const programmingDevelopment = [
-  { name: 'Java', icon: <FaJava className="text-red-500" />, level: 'Intermediate', context: 'Object-oriented programming & backend systems' },
-  { name: 'Python', icon: <SiPython className="text-blue-500" />, level: 'Advanced', context: 'Scripting, security tools, and automation' },
-  { name: 'JavaScript', icon: <SiJavascript className="text-yellow-400" />, level: 'Advanced', context: 'Web applications & dynamic scripting' },
-  { name: 'React.js', icon: <SiReact className="text-blue-400" />, level: 'Advanced', context: 'Modern dynamic frontend interfaces' },
-  { name: 'Spring Boot', icon: <SiSpringboot className="text-green-500" />, level: 'Intermediate', context: 'Robust enterprise backend APIs' },
-  { name: 'Tailwind CSS', icon: <SiTailwindcss className="text-cyan-400" />, level: 'Advanced', context: 'Rapid responsive utility-first styling' },
-  { name: 'HTML/CSS', icon: <SiHtml5 className="text-orange-500" />, level: 'Advanced', context: 'Semantic layout & stylesheet design' },
-  { name: 'SQL', icon: <FaDatabase className="text-blue-400" />, level: 'Intermediate', context: 'Relational database queries & schemas' },
-  { name: 'REST APIs', icon: <FaServer className="text-slate-400" />, level: 'Intermediate', context: 'Secure web service communication' },
-  { name: 'Hibernate/JPA', icon: <SiHibernate className="text-amber-600" />, level: 'Intermediate', context: 'Object-relational mapping for Java' },
-  { name: 'Bootstrap', icon: <SiBootstrap className="text-purple-500" />, level: 'Advanced', context: 'Responsive mobile-first component styling' },
-  { name: 'MongoDB', icon: <SiMongodb className="text-green-400" />, level: 'Intermediate', context: 'NoSQL document-oriented databases' },
-  { name: 'PostgreSQL', icon: <SiPostgresql className="text-blue-400" />, level: 'Beginner', context: 'Robust open-source relational databases' },
-  { name: 'Node.js', icon: <SiNodedotjs className="text-green-500" />, level: 'Beginner', context: 'Asynchronous event-driven runtime environment' },
-  { name: 'Git/GitHub', icon: <SiGit className="text-orange-600" />, level: 'Advanced', context: 'Version control & project collaboration' },
-  { name: 'Docker', icon: <SiDocker className="text-blue-400" />, level: 'Beginner', context: 'Containerization & microservices deployment' },
+const technicalSkills = [
+  { category: 'Programming Languages', name: 'Java', icon: FaJava, iconColor: 'text-red-500', level: 'Advanced' },
+  { category: 'Programming Languages', name: 'JavaScript', icon: SiJavascript, iconColor: 'text-yellow-400', level: 'Intermediate' },
+  { category: 'Programming Languages', name: 'TypeScript', icon: SiTypescript, iconColor: 'text-blue-500', level: 'Intermediate' },
+
+  { category: 'Frontend Development', name: 'HTML5', icon: SiHtml5, iconColor: 'text-orange-500', level: 'Advanced' },
+  { category: 'Frontend Development', name: 'CSS3', icon: SiCss, iconColor: 'text-blue-500', level: 'Advanced' },
+  { category: 'Frontend Development', name: 'React.js', icon: SiReact, iconColor: 'text-blue-400', level: 'Advanced' },
+  { category: 'Frontend Development', name: 'Tailwind CSS', icon: SiTailwindcss, iconColor: 'text-cyan-400', level: 'Advanced' },
+  { category: 'Frontend Development', name: 'API Integration', icon: FaCodeBranch, iconColor: 'text-slate-300', level: 'Advanced' },
+
+  { category: 'Backend Development', name: 'Spring Boot', icon: SiSpringboot, iconColor: 'text-green-500', level: 'Advanced' },
+  { category: 'Backend Development', name: 'REST APIs', icon: FaServer, iconColor: 'text-slate-400', level: 'Advanced' },
+  { category: 'Backend Development', name: 'Hibernate/JPA', icon: SiHibernate, iconColor: 'text-amber-600', level: 'Intermediate' },
+  { category: 'Backend Development', name: 'Spring Security', icon: SiSpringsecurity, iconColor: 'text-green-500', level: 'Intermediate' },
+  { category: 'Backend Development', name: 'JWT Authentication', icon: SiJsonwebtokens, iconColor: 'text-pink-500', level: 'Intermediate' },
+
+  { category: 'Databases', name: 'MySQL', icon: SiMysql, iconColor: 'text-blue-500', level: 'Intermediate' },
+  { category: 'Databases', name: 'MongoDB', icon: SiMongodb, iconColor: 'text-green-400', level: 'Intermediate' },
+  { category: 'Databases', name: 'PostgreSQL', icon: SiPostgresql, iconColor: 'text-blue-400', level: 'Intermediate' },
+  { category: 'Databases', name: 'H2 Database', icon: SiH2Database, iconColor: 'text-blue-400', level: 'Intermediate' },
+
+  { category: 'Software Testing', name: 'JUnit 5', icon: SiJunit5, iconColor: 'text-green-500', level: 'Intermediate' },
+  { category: 'Software Testing', name: 'Mockito', icon: FaCode, iconColor: 'text-emerald-400', level: 'Beginner' },
+  { category: 'Software Testing', name: 'Jest', icon: SiJest, iconColor: 'text-rose-500', level: 'Beginner' },
+  { category: 'Software Testing', name: 'Spring Boot Test', icon: SiSpringboot, iconColor: 'text-green-500', level: 'Intermediate' },
+
+  { category: 'Cloud & DevOps', name: 'Docker', icon: SiDocker, iconColor: 'text-blue-400', level: 'Intermediate' },
+  { category: 'Cloud & DevOps', name: 'AWS EC2', icon: FaAws, iconColor: 'text-orange-400', level: 'Beginner' },
+  { category: 'Cloud & DevOps', name: 'AWS S3', icon: FaAws, iconColor: 'text-orange-400', level: 'Beginner' },
+
+  { category: 'Developer Tools & Platforms', name: 'Git', icon: SiGit, iconColor: 'text-orange-600', level: 'Advanced' },
+  { category: 'Developer Tools & Platforms', name: 'GitHub', icon: SiGithub, iconColor: 'text-slate-200', level: 'Advanced' },
+  { category: 'Developer Tools & Platforms', name: 'VS Code', icon: VscVscode, iconColor: 'text-blue-400', level: 'Advanced' },
+  { category: 'Developer Tools & Platforms', name: 'Postman', icon: SiPostman, iconColor: 'text-orange-500', level: 'Advanced' },
+  { category: 'Developer Tools & Platforms', name: 'Swagger/OpenAPI', icon: SiSwagger, iconColor: 'text-green-500', level: 'Intermediate' },
+
+  { category: 'Computer Science Fundamentals', name: 'Data Structures & Algorithms', icon: FaProjectDiagram, iconColor: 'text-emerald-400', level: 'Intermediate' },
+  { category: 'Computer Science Fundamentals', name: 'Object-Oriented Programming', icon: FaCube, iconColor: 'text-indigo-400', level: 'Advanced' },
+  { category: 'Computer Science Fundamentals', name: 'Database Management Systems', icon: FaDatabase, iconColor: 'text-blue-400', level: 'Intermediate' },
+  { category: 'Computer Science Fundamentals', name: 'Operating Systems', icon: FaLaptop, iconColor: 'text-slate-300', level: 'Intermediate' },
+  { category: 'Computer Science Fundamentals', name: 'Computer Networks', icon: FaNetworkWired, iconColor: 'text-cyan-400', level: 'Intermediate' },
+  { category: 'Computer Science Fundamentals', name: 'System Design', icon: FaCogs, iconColor: 'text-purple-400', level: 'Intermediate' },
+
+  { category: 'Systems & Environments', name: 'Windows', icon: FaWindows, iconColor: 'text-blue-400', level: 'Advanced' },
+  { category: 'Systems & Environments', name: 'Linux', icon: SiLinux, iconColor: 'text-slate-300', level: 'Intermediate' },
+  { category: 'Systems & Environments', name: 'Kali Linux', icon: SiKalilinux, iconColor: 'text-blue-400', level: 'Intermediate' },
+  { category: 'Systems & Environments', name: 'Command Line Interface', icon: FaTerminal, iconColor: 'text-slate-300', level: 'Intermediate' },
+
+  { category: 'Professional Skills', name: 'Problem Solving', icon: FaLightbulb, iconColor: 'text-yellow-400', level: 'Advanced' },
+  { category: 'Professional Skills', name: 'Communication', icon: FaComments, iconColor: 'text-sky-400', level: 'Intermediate' },
+  { category: 'Professional Skills', name: 'Teamwork', icon: FaUsers, iconColor: 'text-emerald-400', level: 'Advanced' },
+  { category: 'Professional Skills', name: 'Time Management', icon: FaClock, iconColor: 'text-purple-400', level: 'Intermediate' },
+  { category: 'Professional Skills', name: 'Adaptability', icon: FaCloud, iconColor: 'text-cyan-400', level: 'Advanced' },
 ]
 
-const cybersecurityNetworking = [
-  { name: 'Linux', icon: <SiLinux className="text-slate-300" />, level: 'Intermediate', context: 'Unix-based administration & shell scripting' },
-  { name: 'Kali Linux', icon: <SiKalilinux className="text-blue-400" />, level: 'Intermediate', context: 'Offensive security & penetration testing' },
-  { name: 'Wireshark', icon: <SiWireshark className="text-blue-300" />, level: 'Intermediate', context: 'Packet capturing & deep protocol analysis' },
-  { name: 'Nmap', icon: <FaTerminal className="text-slate-300" />, level: 'Intermediate', context: 'Network scanning & vulnerability discovery' },
-  { name: 'Burp Suite', icon: <SiBurpsuite className="text-orange-500" />, level: 'Intermediate', context: 'Web application security testing & proxy' },
-  { name: 'OWASP Top 10', icon: <FaShieldAlt className="text-red-400" />, level: 'Intermediate', context: 'Critical web application security risks awareness' },
-  { name: 'Networking', icon: <FaNetworkWired className="text-blue-400" />, level: 'Intermediate', context: 'Computer network architecture & models' },
-  { name: 'TCP/IP', icon: <FaNetworkWired className="text-indigo-400" />, level: 'Intermediate', context: 'Transmission control & internet protocols stack' },
-  { name: 'DNS/DHCP', icon: <FaServer className="text-slate-400" />, level: 'Intermediate', context: 'Domain naming systems & network configurations' },
-  { name: 'SIEM Basics', icon: <FaShieldAlt className="text-emerald-400" />, level: 'Beginner', context: 'Security information & event management foundations' },
-  { name: 'Splunk', icon: <SiSplunk className="text-emerald-500" />, level: 'Beginner', context: 'Machine data searching, monitoring & analysis' },
-  { name: 'Metasploit', icon: <SiMetasploit className="text-blue-500" />, level: 'Beginner', context: 'Exploitation framework & vulnerability scanning' },
-  { name: 'System Hardening', icon: <FaLock className="text-yellow-400" />, level: 'Beginner', context: 'Securing OS configurations & reducing attack surface' },
-  { name: 'Firewalls', icon: <FaShieldAlt className="text-orange-400" />, level: 'Beginner', context: 'Configuring access control & traffic filtering' },
-  { name: 'Incident Response', icon: <FaShieldAlt className="text-cyan-400" />, level: 'Beginner', context: 'Identifying, containing & resolving security breaches' },
-]
+const technicalSkillCategories = technicalSkills.reduce((categories, skill) => {
+  const category = categories.find((item) => item.name === skill.category)
 
-const computerScienceFundamentals = [
-  { name: 'DSA', icon: <FaProjectDiagram className="text-emerald-400" />, level: 'Intermediate', context: 'Data structures & algorithm optimization' },
-  { name: 'OOP', icon: <FaCube className="text-indigo-400" />, level: 'Advanced', context: 'Object-oriented programming patterns & concepts' },
-  { name: 'DBMS', icon: <FaDatabase className="text-blue-400" />, level: 'Intermediate', context: 'Database management systems & database design' },
-  { name: 'Operating Systems', icon: <FaLaptop className="text-slate-300" />, level: 'Intermediate', context: 'OS architectures, memory management & processes' },
-  { name: 'Computer Networks', icon: <FaNetworkWired className="text-cyan-400" />, level: 'Intermediate', context: 'Networking layers, topology & routing concepts' },
-]
+  if (category) {
+    category.skills.push(skill)
+  } else {
+    categories.push({ name: skill.category, skills: [skill] })
+  }
+
+  return categories
+}, [])
+
+function SkillCard({ skill, index, inView }) {
+  const Icon = skill.icon
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={inView ? { opacity: 1, scale: 1 } : {}}
+      transition={{ duration: 0.4, delay: 0.1 + (index % 4) * 0.05 }}
+      className="relative group glass-card p-5 min-h-[96px] h-full flex items-center gap-4 hover:border-neon-blue/40 hover:bg-neon-blue/5 transition-all cursor-default"
+    >
+      <div className={`text-3xl flex-none group-hover:scale-110 transition-transform duration-300 drop-shadow-lg ${skill.iconColor}`}>
+        <Icon />
+      </div>
+      <div className="min-w-0">
+        <h4 className="text-white font-medium text-sm sm:text-base leading-snug break-words">{skill.name}</h4>
+        <p className="text-xs text-slate-400 font-mono mt-0.5">{skill.level}</p>
+      </div>
+
+      <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-max max-w-[200px] text-center px-3 py-2 bg-slate-800 text-slate-200 text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl border border-white/10 hidden sm:block">
+        {skill.category}
+        <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-800 rotate-45 border-r border-b border-white/10" />
+      </div>
+    </motion.div>
+  )
+}
 
 const currentlyLearning = [
   { name: 'Advanced React & Next.js', icon: <SiReact className="text-blue-400" />, desc: 'Context API, performance optimization & scalable frontend architecture' },
@@ -144,98 +196,24 @@ export default function Skills() {
           </div>
 
           <div className="space-y-12">
-            {/* Programming & Development */}
-            <div>
-              <h4 className="text-lg font-semibold text-slate-300 mb-6 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-neon-blue"></span>
-                Programming & Development
-              </h4>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                {programmingDevelopment.map((skill, index) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.4, delay: 0.1 + (index % 4) * 0.05 }}
-                    className="relative group glass-card p-5 flex items-center gap-4 hover:border-neon-blue/40 hover:bg-neon-blue/5 transition-all cursor-default"
-                  >
-                    <div className="text-3xl group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">{skill.icon}</div>
-                    <div>
-                      <h4 className="text-white font-medium text-sm sm:text-base">{skill.name}</h4>
-                      <p className="text-xs text-slate-400 font-mono mt-0.5">{skill.level}</p>
-                    </div>
-                    
-                    {/* Tooltip */}
-                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-max max-w-[200px] text-center px-3 py-2 bg-slate-800 text-slate-200 text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl border border-white/10 hidden sm:block">
-                      {skill.context}
-                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-800 rotate-45 border-r border-b border-white/10" />
-                    </div>
-                  </motion.div>
-                ))}
+            {technicalSkillCategories.map((category, categoryIndex) => (
+              <div key={category.name}>
+                <h4 className="text-lg font-semibold text-slate-300 mb-6 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-neon-blue" />
+                  {category.name}
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-fr">
+                  {category.skills.map((skill, skillIndex) => (
+                    <SkillCard
+                      key={skill.name}
+                      skill={skill}
+                      index={categoryIndex * 4 + skillIndex}
+                      inView={inView}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
-
-            {/* Cybersecurity & Networking */}
-            <div>
-              <h4 className="text-lg font-semibold text-slate-300 mb-6 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-neon-purple"></span>
-                Cybersecurity & Networking
-              </h4>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                {cybersecurityNetworking.map((skill, index) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.4, delay: 0.15 + (index % 4) * 0.05 }}
-                    className="relative group glass-card p-5 flex items-center gap-4 hover:border-neon-purple/40 hover:bg-neon-purple/5 transition-all cursor-default"
-                  >
-                    <div className="text-3xl group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">{skill.icon}</div>
-                    <div>
-                      <h4 className="text-white font-medium text-sm sm:text-base">{skill.name}</h4>
-                      <p className="text-xs text-slate-400 font-mono mt-0.5">{skill.level}</p>
-                    </div>
-                    
-                    {/* Tooltip */}
-                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-max max-w-[200px] text-center px-3 py-2 bg-slate-800 text-slate-200 text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl border border-white/10 hidden sm:block">
-                      {skill.context}
-                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-800 rotate-45 border-r border-b border-white/10" />
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Computer Science Fundamentals */}
-            <div>
-              <h4 className="text-lg font-semibold text-slate-300 mb-6 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                Computer Science Fundamentals
-              </h4>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                {computerScienceFundamentals.map((skill, index) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.4, delay: 0.2 + (index % 4) * 0.05 }}
-                    className="relative group glass-card p-5 flex items-center gap-4 hover:border-emerald-400/40 hover:bg-emerald-400/5 transition-all cursor-default"
-                  >
-                    <div className="text-3xl group-hover:scale-110 transition-transform duration-300 drop-shadow-lg">{skill.icon}</div>
-                    <div>
-                      <h4 className="text-white font-medium text-sm sm:text-base">{skill.name}</h4>
-                      <p className="text-xs text-slate-400 font-mono mt-0.5">{skill.level}</p>
-                    </div>
-                    
-                    {/* Tooltip */}
-                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-max max-w-[200px] text-center px-3 py-2 bg-slate-800 text-slate-200 text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl border border-white/10 hidden sm:block">
-                      {skill.context}
-                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-800 rotate-45 border-r border-b border-white/10" />
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
