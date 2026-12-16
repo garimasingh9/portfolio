@@ -444,13 +444,13 @@ export default function Certifications() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm cursor-zoom-out"
+            className="certificate-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm cursor-zoom-out"
           >
             {/* Close button */}
             <button
               autoFocus
               onClick={() => setSelectedImage(null)}
-              className="absolute top-6 right-6 text-white hover:text-neon-blue transition-colors text-3xl p-2 bg-white/5 hover:bg-white/10 rounded-full cursor-pointer z-50 border border-white/10"
+              className="certificate-close absolute top-6 right-6 text-white hover:text-neon-blue transition-colors text-3xl p-2 bg-white/5 hover:bg-white/10 rounded-full cursor-pointer z-50 border border-white/10"
               aria-label="Close Preview"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -464,7 +464,7 @@ export default function Certifications() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative max-w-5xl max-h-[85vh] overflow-hidden rounded-xl border border-white/10 shadow-2xl"
+              className="certificate-preview relative max-w-5xl max-h-[85vh] overflow-hidden rounded-xl border border-white/10 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <img

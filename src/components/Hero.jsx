@@ -22,7 +22,7 @@ export default function Hero() {
           <h1 className="hero-title">Hi, I&apos;m<br /><span className="gradient-text hero-name">Garima Singh.</span></h1>
           <div className="hero-role">Java Full Stack Developer</div>
           <p className="hero-description">I build full-stack applications using Java, Spring Boot and React, with a focus on backend engineering, system design and secure software development.</p>
-          <div className="flex flex-wrap gap-4">
+          <div className="hero-actions flex flex-wrap gap-4">
             <button onClick={() => scrollTo('#projects')} className="btn-primary"><span className="flex items-center gap-2"><HiCode className="text-lg" />View Projects</span></button>
             <button onClick={() => scrollTo('#contact')} className="btn-secondary">Contact Me</button>
           </div>

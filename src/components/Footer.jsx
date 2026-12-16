@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin, FaHeart } from 'react-icons/fa'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { HiMail } from 'react-icons/hi'
 
 export default function Footer() {
@@ -18,7 +18,7 @@ export default function Footer() {
         </div>
         <div className="mt-8 pt-8 border-t border-white/5 text-center">
           <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} Garima Singh. Built with <FaHeart className="inline text-neon-pink text-xs mx-1" /> using React & Tailwind CSS
+            © {new Date().getFullYear()} Garima Singh. Built with React &amp; Tailwind CSS
           </p>
         </div>
       </div>

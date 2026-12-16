@@ -585,3 +585,94 @@ footer { background: rgba(24,22,20,.35); }
 @media (max-width: 640px) { .about-dialog-content { padding: 1.4rem; } .portrait-stage { width: min(100%, 24rem); } .background-motif { opacity: 0; } .background-motif.is-active { opacity: .7; } }
 @media (max-width: 640px) { .background-secondary-detail { display: none; } }
 @media (prefers-reduced-motion: reduce) { .background-motif { transition: none; } }
+
+/* Preserve existing surface and interaction transitions. */
+body, nav.fixed, .about-dialog, .about-dialog-close, .certificate-close,
+#contact input, #contact textarea, #contact a.group, .hero-socials a {
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: .3s;
+}
+section[id], footer[id] { scroll-margin-top: 6rem; }
+
+@media (max-width: 767px) {
+  .hero-layout { min-height: auto; padding: 5.5rem 0 3.5rem; }
+  .hero-grid { gap: 1.25rem; }
+  .hero-grid > :last-child { order: -1; }
+  .hero-title { font-size: clamp(2.15rem, 9vw, 3.4rem); overflow-wrap: anywhere; }
+  .hero-role { margin: .75rem 0; }
+  .hero-description { margin-bottom: 1.4rem; }
+  .hero-socials { margin-top: 1.4rem; }
+  .portrait-stage { width: min(72vw, 19rem); }
+  .about-dialog, .about-dialog-content { max-height: 85vh; max-height: 85dvh; }
+  .about-dialog { width: min(700px, 92vw); }
+  #contact a.group > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+  #education .glass-card { padding: 1.1rem; }
+  #education .glass-card span { min-width: 0; overflow-wrap: anywhere; }
+  #projects .project-grid > .glass-card > .p-8 { padding: 1.35rem; }
+  #contact .glass-card { padding: 1.35rem; }
+}
+@media (min-width: 360px) and (max-width: 639px) {
+  .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  #about .glass-card.depth-card { padding: 1.1rem; }
+  #about .grid.grid-cols-3 { gap: .35rem; }
+  #about .grid.grid-cols-3 .text-sm { font-size: .75rem; }
+}
+
+/* Phone and small-tablet layout: keep the desktop composition unchanged. */
+@media (max-width: 767px) {
+  section > .max-w-7xl, #education > .max-w-4xl, footer > .max-w-7xl,
+  .hero-grid { width: 100%; max-width: 100%; min-width: 0; padding-inline: 18px; }
+  section[id], footer[id] { scroll-margin-top: calc(5.75rem + env(safe-area-inset-top, 0px)); }
+  nav.fixed { top: calc(.75rem + env(safe-area-inset-top, 0px)); background: #181614; }
+  nav .mobile-navigation button { min-height: 44px; }
+  nav .mobile-menu-toggle { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+  .mobile-navigation { max-height: calc(100dvh - 5rem - env(safe-area-inset-top, 0px)); }
+
+  .hero-layout { padding: calc(5.75rem + env(safe-area-inset-top, 0px)) 0 2.75rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .hero-copy { min-width: 0; text-align: center; }
+  .portrait-stage { width: min(76vw, 17rem, 32vh); }
+  .hero-copy > .inline-flex { margin-bottom: .65rem; }
+  .hero-title { font-size: clamp(1.5rem, 7vw, 1.85rem); line-height: 1.16; }
+  .hero-name { font-size: clamp(2rem, 9vw, 2.5rem); padding-bottom: .05em; }
+  .hero-role { min-height: 0; font-size: clamp(1.06rem, 4.7vw, 1.25rem); margin: .5rem 0; }
+  .hero-description { max-width: 33rem; margin: 0 auto 1rem; font-size: clamp(.875rem, 3.8vw, 1rem); line-height: 1.55; }
+  .hero-actions { justify-content: center; gap: .7rem; }
+  .hero-actions > button { width: 9rem; min-height: 46px; justify-content: center; padding: .65rem .75rem; }
+  .hero-socials { justify-content: center; margin-top: 1rem; }
+
+  #about .about-heading { text-align: center; margin-bottom: 1rem; }
+  #about .depth-card > .btn-primary { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; }
+  #about .depth-card > p { font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; }
+  #about .grid.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin-top: 1rem; padding-top: 1rem; }
+  #about .grid.grid-cols-3 > div { min-width: 0; }
+  #about .grid.grid-cols-3 .text-sm { font-size: .75rem; overflow-wrap: anywhere; }
+  .expertise-grid > * { min-width: 0; }
+  .expertise-grid .glass-card { padding: .85rem; }
+  .expertise-grid h4 { overflow-wrap: anywhere; font-size: .9rem; }
+  .expertise-grid p { line-height: 1.45; }
+  .expertise-grid .w-10 { width: 2.25rem; height: 2.25rem; margin-bottom: .6rem; }
+  .expertise-grid .w-10 svg { font-size: 1.25rem; }
+
+  #skills, #coding-profiles, #projects, #education, #certifications, #contact { padding-block: 4rem; }
+  #skills .glass-card, #coding-profiles .glass-card, #certifications .glass-card, #projects .glass-card { min-width: 0; }
+  #skills .glass-card.p-8 { padding: 1.25rem; }
+  #skills .strength-context { width: fit-content; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  #skills .skill-depth { padding: .9rem; }
+  #skills :is(h3,h4,p), #coding-profiles :is(h3,p), #projects :is(h3,p,li), #certifications :is(h3,h4,p) { overflow-wrap: anywhere; }
+  #certifications .space-y-16 > * + * { margin-top: 2.5rem; }
+  #certifications .glass-card > .p-6 { padding: 1rem; }
+  #certifications .glass-card img { height: 8rem; }
+  #education .ml-14 { min-width: 0; max-width: calc(100% - 3.5rem); }
+  #education .relative.flex.flex-col { margin-bottom: 2rem; }
+  #contact input, #contact textarea { min-width: 0; font-size: 1rem; }
+  #contact a.group { min-width: 0; }
+  #contact a.group > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .certificate-preview, .certificate-preview img { max-height: 85dvh; }
+}
+@media (max-width: 340px) {
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-actions > button { width: min(12rem, 100%); }
+}

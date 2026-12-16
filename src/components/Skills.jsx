@@ -18,20 +18,17 @@ const coreStrengths = [
   { 
     name: 'Frontend Development', 
     icon: <SiReact className="text-3xl text-neon-blue group-hover:scale-110 transition-transform" />, 
-    desc: 'Building responsive, accessible, and high-performance UI using React, Tailwind CSS, and Framer Motion.', 
-    context: 'Showcased in FitTrack & WealthBridge' 
+    desc: 'Building responsive, accessible, and high-performance UI using React, Tailwind CSS, and Framer Motion.',
   },
   { 
     name: 'Cybersecurity Tools', 
     icon: <FaShieldAlt className="text-3xl text-neon-purple group-hover:scale-110 transition-transform" />, 
-    desc: 'Network analysis, packet inspecting, and implementing secure communication protocols.', 
-    context: 'Simulated in CyberSuite Ultimate' 
+    desc: 'Network analysis, packet inspecting, and implementing secure communication protocols.',
   },
   { 
     name: 'Problem Solving (DSA)', 
     icon: <FaProjectDiagram className="text-3xl text-emerald-400 group-hover:scale-110 transition-transform" />, 
-    desc: 'Designing optimized algorithms and robust data structures for scalable backend processes.', 
-    context: 'Applied across all core projects' 
+    desc: 'Designing optimized algorithms and robust data structures for scalable backend processes.',
   },
 ]
 
@@ -182,9 +179,9 @@ export default function Skills() {
                 <div className="mb-6">{strength.icon}</div>
                 <h4 className="text-xl font-bold text-white mb-3 group-hover:text-neon-blue transition-colors">{strength.name}</h4>
                 <p className="text-slate-400 text-sm leading-relaxed mb-6 flex-1">{strength.desc}</p>
-                <div className="text-xs font-semibold uppercase tracking-wider text-neon-purple mt-auto bg-neon-purple/5 px-3 py-2 rounded-lg border border-neon-purple/10 inline-block w-max">
+                {strength.context && <div className="strength-context text-xs font-semibold uppercase tracking-wider text-neon-purple mt-auto bg-neon-purple/5 px-3 py-2 rounded-lg border border-neon-purple/10 inline-block w-max">
                   {strength.context}
-                </div>
+                </div>}
               </motion.div>
             ))}
           </div>

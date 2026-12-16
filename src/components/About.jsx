@@ -91,7 +91,7 @@ export default function About() {
           {/* Highlights Grid */}
           <div>
           <h3 className="about-expertise-heading">My Expertise</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="expertise-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {highlights.map((item, i) => (
               <motion.div
                 key={item.title}

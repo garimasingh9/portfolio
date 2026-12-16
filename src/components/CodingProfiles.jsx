@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { HiExternalLink } from 'react-icons/hi'
 import { SiLeetcode, SiHackerrank, SiGeeksforgeeks } from 'react-icons/si'
@@ -25,20 +25,8 @@ const profiles = [
   },
 ]
 
-function Achievement({ inView, reducedMotion }) {
-  const [count, setCount] = useState(reducedMotion ? 200 : 0)
-
-  useEffect(() => {
-    if (!inView) return
-    if (reducedMotion) {
-      setCount(200)
-      return
-    }
-    const controls = animate(0, 200, { duration: 1.2, onUpdate: (value) => setCount(Math.round(value)) })
-    return () => controls.stop()
-  }, [inView, reducedMotion])
-
-  return <p className="mb-5 text-neon-blue font-display font-bold text-lg" aria-label="200 plus problems solved"><span aria-hidden="true">{count}+ Problems Solved</span></p>
+function Achievement() {
+  return <p className="mb-5 text-neon-blue font-display font-bold text-lg">200+ Problems Solved</p>
 }
 
 function ProfileLink({ profile, reducedMotion }) {

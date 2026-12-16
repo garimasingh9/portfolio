@@ -39,6 +39,7 @@ export default function Navbar() {
 
   return (
     <motion.nav
+      onKeyDown={(event) => { if (event.key === 'Escape') setMobileOpen(false) }}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -106,8 +107,9 @@ export default function Navbar() {
         {/* Mobile Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-2xl text-slate-300 hover:text-neon-blue transition-colors"
-          aria-label="Toggle menu"
+          className="mobile-menu-toggle lg:hidden inline-flex items-center justify-center w-11 h-11 text-2xl text-slate-300 hover:text-neon-blue transition-colors"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-controls="mobile-navigation"
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <HiX /> : <HiMenuAlt3 />}
@@ -117,10 +119,11 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <AnimatePresence>{mobileOpen && (
         <motion.div
+          id="mobile-navigation"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="lg:hidden bg-dark-900/95 backdrop-blur-xl rounded-b-2xl border-t border-white/5 max-h-[calc(100vh-5rem)] overflow-y-auto"
+          className="mobile-navigation lg:hidden bg-dark-900/95 backdrop-blur-xl rounded-b-2xl border-t border-white/5 max-h-[calc(100vh-5rem)] overflow-y-auto"
         >
           <div className="px-6 py-6 flex flex-col gap-4">
             {navLinks.map((link) => (

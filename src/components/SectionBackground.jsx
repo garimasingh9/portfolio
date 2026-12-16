@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import MobileBackground from './MobileBackground'
+import { Node, Signal } from './BackgroundPrimitives'
 
 const sections = ['hero', 'about', 'skills', 'coding-profiles', 'projects', 'education', 'certifications', 'contact', 'footer']
 const line = { fill: 'none', stroke: 'var(--bronze-primary)', strokeOpacity: .28, strokeWidth: 1.3 }
-
-function Signal({ path, running, duration = '10s', begin = '0s', secondary = false }) {
-  return running ? <circle className={secondary ? 'background-secondary-detail' : undefined} r="2.7" fill="var(--data-signal)" opacity=".9"><animateMotion dur={duration} begin={begin} repeatCount="indefinite" path={path} /></circle> : null
-}
-
-function Node({ x, y, running, begin = '0s', duration = '10s', radius = 3 }) {
-  return <circle cx={x} cy={y} r={radius} fill="var(--circuit-node)" opacity=".38">{running && <animate attributeName="opacity" values=".38;.85;.38;.38" keyTimes="0;.025;.07;1" begin={begin} dur={duration} repeatCount="indefinite" />}</circle>
-}
 
 function Circuit({ running }) {
   const a = 'M 60 170 H 250 V 250 H 480 V 130 H 720'
@@ -97,8 +91,17 @@ export default function SectionBackground() {
   const [active, setActive] = useState('hero')
   const [outgoing, setOutgoing] = useState(null)
   const [visible, setVisible] = useState(true)
+  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches)
   const activeRef = useRef('hero')
   const reducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 767px)')
+    const update = () => setMobile(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => {
     let frame = 0
@@ -148,6 +151,6 @@ export default function SectionBackground() {
   return <div className="section-background" aria-hidden="true">{sections.map((id) => {
     const Scene = scenes[id]
     const running = visible && !reducedMotion && (active === id || outgoing === id)
-    return <svg key={id} className={`background-motif ${active === id ? 'is-active' : ''}`} viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet"><Scene running={running} /></svg>
+    return <svg key={id} className={`background-motif ${active === id ? 'is-active' : ''}`} viewBox={mobile ? '0 0 360 720' : '0 0 1200 720'} preserveAspectRatio="xMidYMid meet">{mobile ? <MobileBackground scene={id} running={running} /> : <Scene running={running} />}</svg>
   })}</div>
 }
