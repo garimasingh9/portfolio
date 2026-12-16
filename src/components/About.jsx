@@ -1,27 +1,37 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { HiShieldCheck, HiCode, HiLightningBolt, HiAcademicCap } from 'react-icons/hi'
+import { HiShieldCheck, HiCode, HiLightningBolt, HiAcademicCap, HiServer, HiOutlineViewGrid } from 'react-icons/hi'
 
 const highlights = [
   {
-    icon: <HiShieldCheck className="text-2xl" />,
-    title: 'Cybersecurity',
-    desc: 'Hands-on expertise with industry-standard security tools and vulnerability analysis.',
+    icon: <HiCode className="text-2xl" />,
+    title: 'Full Stack Development',
+    desc: 'Building end-to-end web applications using Java, Spring Boot, React.js and modern development technologies.',
   },
   {
-    icon: <HiCode className="text-2xl" />,
-    title: 'Full Stack Dev',
-    desc: 'Building responsive, scalable web applications with modern frameworks.',
+    icon: <HiServer className="text-2xl" />,
+    title: 'Backend Engineering',
+    desc: 'Developing REST APIs, secure authentication, database integration and maintainable backend architectures.',
+  },
+  {
+    icon: <HiOutlineViewGrid className="text-2xl" />,
+    title: 'System Design & Architecture',
+    desc: 'Exploring scalable architectures, distributed systems, design principles and software engineering best practices.',
   },
   {
     icon: <HiLightningBolt className="text-2xl" />,
     title: 'Problem Solving',
-    desc: 'Strong DSA foundation with a passion for competitive programming challenges.',
+    desc: 'Applying data structures, algorithms and analytical thinking to solve complex programming challenges.',
+  },
+  {
+    icon: <HiShieldCheck className="text-2xl" />,
+    title: 'Secure Software Development',
+    desc: 'Integrating authentication, authorization, encryption and security principles into software applications.',
   },
   {
     icon: <HiAcademicCap className="text-2xl" />,
     title: 'Continuous Learner',
-    desc: 'Always expanding knowledge through certifications and real-world projects.',
+    desc: 'Continuously expanding my technical knowledge through hands-on projects, certifications and emerging technologies.',
   },
 ]
 
@@ -53,16 +63,19 @@ export default function About() {
           >
             <div className="glass-card p-8 md:p-10">
               <p className="text-slate-300 leading-relaxed text-lg mb-6">
-                I&apos;m <span className="text-neon-blue font-semibold">Garima Singh</span>, an Information Technology student passionate about full stack development and cybersecurity.
+                I&apos;m <span className="text-neon-blue font-semibold">Garima Singh</span>, a Computer Science and Engineering student at Lovely Professional University and an aspiring Software Development Engineer passionate about building scalable, secure and reliable software applications.
               </p>
               <p className="text-slate-400 leading-relaxed mb-6">
-                I specialize in building secure, scalable, and modern web applications using Java, Spring Boot, React.js, SQL, and frontend technologies while continuously exploring cybersecurity concepts such as Linux, networking, web security, and penetration testing.
+                My primary expertise lies in <span className="text-slate-200 font-medium">Java Full Stack Development</span>, with hands-on experience in Java, Spring Boot, React.js, REST APIs, Hibernate/JPA and relational databases. I enjoy transforming complex problems into practical software solutions through clean code and maintainable architecture.
               </p>
               <p className="text-slate-400 leading-relaxed mb-6">
-                With strong foundations in data structures, problem-solving, and software engineering, I enjoy creating real-world projects that combine functionality, performance, and security.
+                Through projects such as TaskFlow, ResumeX-AI, LinuxOps Manager, WealthBridge and SecureVault Pro, I have gained practical experience in backend engineering, frontend development, API integration, authentication, database management and application security.
+              </p>
+              <p className="text-slate-400 leading-relaxed mb-6">
+                With a strong foundation in <span className="text-slate-200 font-medium">Data Structures &amp; Algorithms, Object-Oriented Programming and System Design</span>, I continuously explore software architecture, distributed systems, cloud computing and modern engineering practices.
               </p>
               <p className="text-slate-400 leading-relaxed">
-                My goal is to grow as a secure software developer by combining development expertise with cybersecurity knowledge to build impactful and reliable digital solutions.
+                My goal is to grow as a software engineer who builds meaningful, high-quality technology solutions while continuously learning, solving challenging problems and contributing to impactful products.
               </p>
 
               {/* Quick stats */}
@@ -72,8 +85,8 @@ export default function About() {
                   <div className="text-sm text-slate-500 mt-1">Projects</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold gradient-text">8+</div>
-                  <div className="text-sm text-slate-500 mt-1">Languages</div>
+                  <div className="text-2xl font-bold gradient-text">100+</div>
+                  <div className="text-sm text-slate-500 mt-1">DSA Problems</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold gradient-text">10+</div>
@@ -91,7 +104,7 @@ export default function About() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                className="glass-card p-6 group"
+                className="glass-card p-6 group h-full hover:-translate-y-1 hover:border-neon-blue/30 hover:shadow-[0_8px_24px_rgba(34,211,238,0.1)] transition-all duration-300 motion-reduce:transform-none"
               >
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center text-neon-blue mb-4 group-hover:scale-110 transition-transform duration-300">
                   {item.icon}
