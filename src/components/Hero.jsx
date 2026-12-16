@@ -33,7 +33,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="relative mx-auto w-32 h-32 mb-8"
+          className="relative mx-auto w-36 h-36 sm:w-40 sm:h-40 mb-8"
         >
           {/* Spinning Glow */}
           <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-pink-500 blur-xl opacity-60 animate-[spin_8s_linear_infinite]" />
@@ -46,8 +46,7 @@ export default function Hero() {
             <img 
               src={profileImg} 
               alt="Garima Singh" 
-              className="w-full h-full object-cover"
-              style={{ objectPosition: 'center 20%' }}
+              className="w-full h-full object-cover object-top"
             />
           </div>
         </motion.div>
