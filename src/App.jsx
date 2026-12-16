@@ -1,7 +1,5 @@
-import { useState, useEffect } from 'react'
-import { AnimatePresence } from 'framer-motion'
-import LoadingScreen from './components/LoadingScreen'
-import CursorSpotlight from './components/CursorSpotlight'
+import DepthInteractions from './components/DepthInteractions'
+import SectionBackground from './components/SectionBackground'
 import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -13,27 +11,14 @@ import Education from './components/Education'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import ParticleField from './components/ParticleField'
 
 function App() {
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2200)
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
     <>
-      <AnimatePresence mode="wait">
-        {loading && <LoadingScreen key="loading" />}
-      </AnimatePresence>
-
-      {!loading && (
-        <>
-          <CursorSpotlight />
+      <DepthInteractions />
+      <SectionBackground />
+      <>
           <ScrollProgress />
-          <ParticleField />
           <Navbar />
           <main>
             <Hero />
@@ -46,8 +31,7 @@ function App() {
             <Contact />
           </main>
           <Footer />
-        </>
-      )}
+      </>
     </>
   )
 }

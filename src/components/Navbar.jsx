@@ -13,14 +13,12 @@ const navLinks = [
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
       let active = ''
       for (const link of navLinks) {
         const section = document.querySelector(link.href)
@@ -44,16 +42,10 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-dark-900/80 backdrop-blur-xl border-b border-white/5 shadow-2xl shadow-black/20'
-          : 'bg-transparent'
-      }`}
+      className="fixed top-3 left-3 right-3 max-w-7xl mx-auto z-50 rounded-xl border border-neon-blue/20 bg-dark-800/95 shadow-lg shadow-black/20"
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Empty spacer to maintain layout balance */}
-        <div className="w-12 h-12 shrink-0 lg:hidden" />
-        <div className="hidden lg:block w-12 h-12 shrink-0" />
+      <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+        <a href="#hero" className="brand-mark shrink-0" aria-label="Garima Singh, back to introduction">GS<span aria-hidden="true">.</span></a>
 
         {/* Desktop Nav */}
         <div className="hidden lg:flex items-center gap-4 xl:gap-7">
@@ -70,6 +62,7 @@ export default function Navbar() {
           <div className="relative">
             <button
               onClick={() => setResumeOpen(!resumeOpen)}
+              aria-expanded={resumeOpen}
               className="btn-primary text-sm py-2 px-5 group"
             >
               <span>Resume</span>
@@ -90,7 +83,7 @@ export default function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setResumeOpen(false)}
-                    className="flex justify-between items-center px-3 py-2 rounded-lg hover:bg-white/5 transition-all duration-300 text-slate-200 hover:text-neon-blue hover:scale-[1.02] hover:shadow-[0_0_15px_rgba(0,212,255,0.2)] group/item"
+                    className="flex justify-between items-center px-3 py-2 rounded-lg hover:bg-white/5 transition-colors duration-200 text-slate-200 hover:text-neon-blue group/item"
                   >
                     <span className="text-sm font-medium">View</span>
                     <HiOutlineEye className="text-lg text-slate-400 group-hover/item:text-neon-blue group-hover/item:scale-110 transition-all" />
@@ -99,7 +92,7 @@ export default function Navbar() {
                     href="/resume/garima-CV.pdf?t=20260327"
                     download
                     onClick={() => setResumeOpen(false)}
-                    className="flex justify-between items-center px-3 py-2 rounded-lg hover:bg-white/5 transition-all duration-300 text-slate-200 hover:text-neon-blue hover:scale-[1.02] hover:shadow-[0_0_15px_rgba(0,212,255,0.2)] group/item"
+                    className="flex justify-between items-center px-3 py-2 rounded-lg hover:bg-white/5 transition-colors duration-200 text-slate-200 hover:text-neon-blue group/item"
                   >
                     <span className="text-sm font-medium">Download</span>
                     <HiOutlineDownload className="text-lg text-slate-400 group-hover/item:text-neon-blue group-hover/item:scale-110 transition-all" />
@@ -122,12 +115,12 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      {mobileOpen && (
+      <AnimatePresence>{mobileOpen && (
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="lg:hidden bg-dark-900/95 backdrop-blur-xl border-b border-white/5 max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="lg:hidden bg-dark-900/95 backdrop-blur-xl rounded-b-2xl border-t border-white/5 max-h-[calc(100vh-5rem)] overflow-y-auto"
         >
           <div className="px-6 py-6 flex flex-col gap-4">
             {navLinks.map((link) => (
@@ -147,7 +140,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="btn-secondary text-sm py-2.5 px-5 flex justify-center items-center gap-2 rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_rgba(0,212,255,0.2)]"
+                className="btn-secondary text-sm py-2.5 px-5 flex justify-center items-center gap-2 rounded-lg transition-colors duration-200"
               >
                 <HiOutlineEye className="text-lg" />
                 <span>View Resume</span>
@@ -164,7 +157,7 @@ export default function Navbar() {
             </div>
           </div>
         </motion.div>
-      )}
+      )}</AnimatePresence>
     </motion.nav>
   )
 }

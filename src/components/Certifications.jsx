@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { HiBadgeCheck } from 'react-icons/hi'
@@ -38,7 +38,7 @@ const systemDesignCerts = [
     issueDate: 'December 6, 2026',
     credentialId: 'ovUSrqMXbaph',
     lessons: 131,
-    icon: <HiBadgeCheck className="text-2xl text-purple-400" />,
+    icon: <HiBadgeCheck className="text-2xl text-neon-blue" />,
     image: certSystemDesign,
     desc: 'Successfully completed all 131 lessons of the Software Architecture & System Design course, covering scalability, distributed systems and software architecture principles.',
     skills: ['System Design', 'Software Architecture', 'Scalability', 'Distributed Systems'],
@@ -177,7 +177,7 @@ const programmingCerts = [
   {
     title: 'Java Course: Mastering the Fundamentals',
     issuer: 'Scaler Topics',
-    icon: <HiBadgeCheck className="text-2xl text-blue-400" />,
+    icon: <HiBadgeCheck className="text-2xl text-neon-blue" />,
     image: certScalerJava,
     desc: 'Built strong foundations in Java programming and object-oriented concepts.',
     skills: ['Java', 'OOP', 'Collections', 'Exception Handling'],
@@ -190,7 +190,7 @@ const dsaTrainingCerts = [
   {
     title: 'DSA Using C++',
     issuer: 'LPU Training Program',
-    icon: <HiBadgeCheck className="text-2xl text-purple-400" />,
+    icon: <HiBadgeCheck className="text-2xl text-neon-blue" />,
     image: certLpuDsa,
     desc: 'Completed training in data structures and algorithms with focus on efficient problem solving.',
     skills: ['DSA', 'Algorithms', 'C++', 'Time Complexity', 'Problem Solving'],
@@ -200,7 +200,7 @@ const dsaTrainingCerts = [
   {
     title: 'C Programming Fundamentals',
     issuer: 'Training Certificate',
-    icon: <HiBadgeCheck className="text-2xl text-blue-400" />,
+    icon: <HiBadgeCheck className="text-2xl text-neon-blue" />,
     image: certCProg,
     desc: 'Learned foundational programming concepts using C programming language.',
     skills: ['C Programming', 'Logic Building', 'Loops', 'Functions', 'Arrays'],
@@ -212,6 +212,16 @@ const dsaTrainingCerts = [
 export default function Certifications() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 })
   const [selectedImage, setSelectedImage] = useState(null)
+
+  useEffect(() => {
+    if (!selectedImage) return
+    const previousFocus = document.activeElement
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event) => { if (event.key === 'Escape') setSelectedImage(null) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', onKeyDown); previousFocus?.focus() }
+  }, [selectedImage])
 
   return (
     <section id="certifications" className="relative py-24 md:py-32">
@@ -227,42 +237,6 @@ export default function Certifications() {
         </motion.div>
 
         <div className="space-y-16">
-          {/* Software Development & System Design */}
-          <div>
-            <h3 className="text-xl font-display font-bold text-white mb-6 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-neon-purple animate-pulse" />
-              Software Development &amp; System Design
-            </h3>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {systemDesignCerts.map((c, i) => (
-                <motion.div key={c.title} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: (i % 3) * 0.1 }} className="glass-card glow-border group overflow-hidden flex flex-col h-full">
-                  <div className={`h-1 bg-gradient-to-r ${c.color}`} />
-                  <div className="p-6 flex flex-col flex-1">
-                    <button type="button" className="overflow-hidden rounded-lg mb-4 cursor-zoom-in relative group/img w-full" onClick={() => setSelectedImage(c.image)} aria-label={`View ${c.title} certificate`}>
-                      <img src={c.image} alt={c.title} className="w-full h-40 object-contain rounded-lg" />
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity duration-300">
-                        <svg className="w-8 h-8 text-white drop-shadow-md group-hover/img:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" /></svg>
-                      </div>
-                    </button>
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className={`w-12 h-12 rounded-xl ${c.bg} flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>{c.icon}</div>
-                      <div>
-                        <h4 className="text-base font-display font-bold text-white group-hover:text-neon-blue transition-colors leading-snug">{c.title}</h4>
-                        <div className="flex items-center gap-1 mt-0.5"><HiBadgeCheck className="text-neon-blue text-xs" /><span className="text-xs text-slate-400 font-medium">{c.issuer} · {c.platform}</span></div>
-                      </div>
-                    </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">{c.desc}</p>
-                    <p className="text-xs text-slate-400 mt-3">Issued {c.issueDate} · {c.lessons} lessons<br />Credential ID: {c.credentialId}</p>
-                    <button type="button" onClick={() => setSelectedImage(c.image)} className="text-xs text-neon-blue hover:text-white transition-colors text-left mt-4">View Certificate</button>
-                    <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-white/5">
-                      {c.skills.map((skill) => <span key={skill} className="px-2 py-0.5 text-[10px] font-mono text-slate-300 bg-white/5 border border-white/5 rounded-md">{skill}</span>)}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
           {/* Cybersecurity Certifications */}
           <div>
             <h3 className="text-xl font-display font-bold text-white mb-6 flex items-center gap-2">
@@ -278,7 +252,7 @@ export default function Certifications() {
                       className="overflow-hidden rounded-lg mb-4 cursor-zoom-in relative group/img"
                       onClick={() => setSelectedImage(c.image)}
                     >
-                      <img src={c.image} alt={c.title} className="w-full h-40 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300" />
+                      <img src={c.image} alt={c.title} loading="lazy" className="w-full h-40 object-contain rounded-lg transition-transform duration-300" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity duration-300">
                         <svg className="w-8 h-8 text-white drop-shadow-md group-hover/img:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
@@ -315,10 +289,10 @@ export default function Certifications() {
           <div>
             <h3 className="text-xl font-display font-bold text-white mb-6 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-neon-blue animate-pulse" />
-              Web Development Certifications
+              Software &amp; Web Development Certifications
             </h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {webDevCerts.map((c, i) => (
+              {[...systemDesignCerts, ...webDevCerts].map((c, i) => (
                 <motion.div key={c.title} initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: (i % 3) * 0.1 }} className="glass-card glow-border group overflow-hidden flex flex-col h-full">
                   <div className={`h-1 bg-gradient-to-r ${c.color}`} />
                   <div className="p-6 flex flex-col flex-1">
@@ -326,7 +300,7 @@ export default function Certifications() {
                       className="overflow-hidden rounded-lg mb-4 cursor-zoom-in relative group/img"
                       onClick={() => setSelectedImage(c.image)}
                     >
-                      <img src={c.image} alt={c.title} className="w-full h-40 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300" />
+                      <img src={c.image} alt={c.title} loading="lazy" className="w-full h-40 object-contain rounded-lg transition-transform duration-300" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity duration-300">
                         <svg className="w-8 h-8 text-white drop-shadow-md group-hover/img:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
@@ -337,10 +311,12 @@ export default function Certifications() {
                       <div className={`w-12 h-12 rounded-xl ${c.bg} flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>{c.icon}</div>
                       <div>
                         <h4 className="text-base font-display font-bold text-white group-hover:text-neon-blue transition-colors leading-snug">{c.title}</h4>
-                        <div className="flex items-center gap-1 mt-0.5"><HiBadgeCheck className="text-neon-blue text-xs" /><span className="text-xs text-slate-400 font-medium">{c.issuer}</span></div>
+                        <div className="flex items-center gap-1 mt-0.5"><HiBadgeCheck className="text-neon-blue text-xs" /><span className="text-xs text-slate-400 font-medium">{c.issuer}{c.platform && ` · ${c.platform}`}</span></div>
                       </div>
                     </div>
                     <p className="text-xs text-slate-400 leading-relaxed flex-1">{c.desc}</p>
+                    {c.credentialId && <p className="text-xs text-slate-400 mt-3">Issued {c.issueDate} · {c.lessons} lessons<br />Credential ID: {c.credentialId}</p>}
+                    <button type="button" onClick={() => setSelectedImage(c.image)} className="text-xs text-neon-blue hover:text-white transition-colors text-left mt-4">View Certificate</button>
                     
                     {/* Tech stack */}
                     <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-white/5">
@@ -374,7 +350,7 @@ export default function Certifications() {
                       className="overflow-hidden rounded-lg mb-4 cursor-zoom-in relative group/img"
                       onClick={() => setSelectedImage(c.image)}
                     >
-                      <img src={c.image} alt={c.title} className="w-full h-40 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300" />
+                      <img src={c.image} alt={c.title} loading="lazy" className="w-full h-40 object-contain rounded-lg transition-transform duration-300" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity duration-300">
                         <svg className="w-8 h-8 text-white drop-shadow-md group-hover/img:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
@@ -422,7 +398,7 @@ export default function Certifications() {
                       className="overflow-hidden rounded-lg mb-4 cursor-zoom-in relative group/img"
                       onClick={() => setSelectedImage(c.image)}
                     >
-                      <img src={c.image} alt={c.title} className="w-full h-40 object-cover rounded-lg group-hover:scale-105 transition-transform duration-300" />
+                      <img src={c.image} alt={c.title} loading="lazy" className="w-full h-40 object-contain rounded-lg transition-transform duration-300" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity duration-300">
                         <svg className="w-8 h-8 text-white drop-shadow-md group-hover/img:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
@@ -461,6 +437,9 @@ export default function Certifications() {
       <AnimatePresence>
         {selectedImage && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Certificate preview"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -469,6 +448,7 @@ export default function Certifications() {
           >
             {/* Close button */}
             <button
+              autoFocus
               onClick={() => setSelectedImage(null)}
               className="absolute top-6 right-6 text-white hover:text-neon-blue transition-colors text-3xl p-2 bg-white/5 hover:bg-white/10 rounded-full cursor-pointer z-50 border border-white/10"
               aria-label="Close Preview"

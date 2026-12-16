@@ -6,11 +6,13 @@ export default function ParticleField() {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
 
     let animationId
     let particles = []
-    const PARTICLE_COUNT = 50
+    const PARTICLE_COUNT = 20
 
     const resize = () => {
       canvas.width = window.innerWidth
@@ -32,6 +34,7 @@ export default function ParticleField() {
     }
 
     const animate = () => {
+      if (document.hidden) return
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
       particles.forEach((p, i) => {
@@ -70,14 +73,21 @@ export default function ParticleField() {
     createParticles()
     animate()
 
-    window.addEventListener('resize', () => {
+    const handleResize = () => {
       resize()
       createParticles()
-    })
+    }
+    window.addEventListener('resize', handleResize)
+    const handleVisibility = () => {
+      cancelAnimationFrame(animationId)
+      if (!document.hidden) animate()
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
 
     return () => {
       cancelAnimationFrame(animationId)
-      window.removeEventListener('resize', resize)
+      window.removeEventListener('resize', handleResize)
+      document.removeEventListener('visibilitychange', handleVisibility)
     }
   }, [])
 

@@ -38,7 +38,7 @@ function Achievement({ inView, reducedMotion }) {
     return () => controls.stop()
   }, [inView, reducedMotion])
 
-  return <p className="mb-5 text-amber-400 font-display font-bold text-lg" aria-label="200 plus problems solved"><span aria-hidden="true">{count}+ Problems Solved</span></p>
+  return <p className="mb-5 text-neon-blue font-display font-bold text-lg" aria-label="200 plus problems solved"><span aria-hidden="true">{count}+ Problems Solved</span></p>
 }
 
 function ProfileLink({ profile, reducedMotion }) {
@@ -85,17 +85,18 @@ export default function CodingProfiles() {
             const Icon = profile.icon
             return (
               <motion.article key={profile.name} initial={reducedMotion ? false : { opacity: 0, y: 35 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: reducedMotion ? 0 : index * 0.12 }}
-                className="glass-card group overflow-hidden flex flex-col h-full hover:border-[var(--profile-color)] hover:shadow-[0_12px_36px_color-mix(in_srgb,var(--profile-color)_20%,transparent)] motion-reduce:hover:transform-none"
-                style={{ '--profile-color': profile.color }}>
+                className="h-full">
+                <div data-depth className="depth-card profile-depth group overflow-hidden flex flex-col h-full" style={{ '--profile-color': profile.color }}>
                 <div className="h-1 bg-gradient-to-r from-[var(--profile-color)] via-neon-blue/50 to-neon-purple/50" />
                 <div className="p-8 flex flex-col flex-1">
                   <div className="flex items-center gap-4 mb-5">
-                    <div className="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-3xl motion-safe:group-hover:scale-110 transition-transform duration-300" style={{ color: profile.color }}><Icon aria-hidden="true" /></div>
+                    <div className="depth-icon w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-3xl motion-safe:group-hover:scale-110 transition-transform duration-300" style={{ color: profile.color }}><Icon aria-hidden="true" /></div>
                     <div><h3 className="text-xl font-display font-bold text-white">{profile.name}</h3><p className="text-sm text-slate-400 mt-1">{profile.category}</p></div>
                   </div>
                   {profile.achievement && <Achievement inView={inView} reducedMotion={reducedMotion} />}
                   <p className="text-slate-400 text-sm leading-relaxed mb-6">{profile.description}</p>
                   <div className="mt-auto"><ProfileLink profile={profile} reducedMotion={reducedMotion} /></div>
+                </div>
                 </div>
               </motion.article>
             )

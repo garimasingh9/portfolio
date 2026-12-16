@@ -1,95 +1,87 @@
-import { motion } from 'framer-motion'
+import { useCallback, useEffect, useState } from 'react'
+import { animate, motion, useReducedMotion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { HiShieldCheck, HiCode, HiLightningBolt, HiAcademicCap, HiServer, HiOutlineViewGrid } from 'react-icons/hi'
+import AboutDialog from './AboutDialog'
 
 const highlights = [
   {
     icon: <HiCode className="text-2xl" />,
     title: 'Full Stack Development',
-    desc: 'Building end-to-end web applications using Java, Spring Boot, React.js and modern development technologies.',
+    desc: 'Building end-to-end applications using Java, Spring Boot and React.',
   },
   {
     icon: <HiServer className="text-2xl" />,
     title: 'Backend Engineering',
-    desc: 'Developing REST APIs, secure authentication, database integration and maintainable backend architectures.',
+    desc: 'Developing secure REST APIs and maintainable backend services.',
   },
   {
     icon: <HiOutlineViewGrid className="text-2xl" />,
     title: 'System Design & Architecture',
-    desc: 'Exploring scalable architectures, distributed systems, design principles and software engineering best practices.',
+    desc: 'Exploring scalable architectures and software design principles.',
   },
   {
     icon: <HiLightningBolt className="text-2xl" />,
     title: 'Problem Solving',
-    desc: 'Applying data structures, algorithms and analytical thinking to solve complex programming challenges.',
+    desc: 'Applying data structures, algorithms and analytical thinking.',
   },
   {
     icon: <HiShieldCheck className="text-2xl" />,
     title: 'Secure Software Development',
-    desc: 'Integrating authentication, authorization, encryption and security principles into software applications.',
+    desc: 'Implementing authentication, authorization and application security.',
   },
   {
     icon: <HiAcademicCap className="text-2xl" />,
     title: 'Continuous Learner',
-    desc: 'Continuously expanding my technical knowledge through hands-on projects, certifications and emerging technologies.',
+    desc: 'Expanding technical knowledge through projects and continuous learning.',
   },
 ]
 
+function AchievementCount({ value, inView }) {
+  const reducedMotion = useReducedMotion()
+  const [count, setCount] = useState(value)
+
+  useEffect(() => {
+    if (!inView || reducedMotion) return
+    const animation = animate(0, value, { duration: 0.65, onUpdate: (number) => setCount(Math.round(number)) })
+    return () => animation.stop()
+  }, [inView, reducedMotion, value])
+
+  return <div className="text-2xl font-bold gradient-text tabular-nums" aria-label={`${value} plus`}><span aria-hidden="true">{count}+</span></div>
+}
+
 export default function About() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const closeDialog = useCallback(() => setDialogOpen(false), [])
 
   return (
-    <section id="about" className="relative py-24 md:py-32">
+    <section id="about" className="relative py-16 xl:py-20">
       <div className="max-w-7xl mx-auto px-6" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <h2 className="section-title">
-            About <span className="gradient-text">Me</span>
-          </h2>
-          <p className="section-subtitle">
-            Get to know the person behind the code
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] gap-8 items-center">
           {/* Text Column */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            <div className="glass-card p-8 md:p-10">
-              <p className="text-slate-300 leading-relaxed text-lg mb-6">
-                I&apos;m <span className="text-neon-blue font-semibold">Garima Singh</span>, a Computer Science and Engineering student at Lovely Professional University and an aspiring Software Development Engineer passionate about building scalable, secure and reliable software applications.
-              </p>
-              <p className="text-slate-400 leading-relaxed mb-6">
-                My primary expertise lies in <span className="text-slate-200 font-medium">Java Full Stack Development</span>, with hands-on experience in Java, Spring Boot, React.js, REST APIs, Hibernate/JPA and relational databases. I enjoy transforming complex problems into practical software solutions through clean code and maintainable architecture.
-              </p>
-              <p className="text-slate-400 leading-relaxed mb-6">
-                Through projects such as TaskFlow, ResumeX-AI, LinuxOps Manager, WealthBridge and SecureVault Pro, I have gained practical experience in backend engineering, frontend development, API integration, authentication, database management and application security.
-              </p>
-              <p className="text-slate-400 leading-relaxed mb-6">
-                With a strong foundation in <span className="text-slate-200 font-medium">Data Structures &amp; Algorithms, Object-Oriented Programming and System Design</span>, I continuously explore software architecture, distributed systems, cloud computing and modern engineering practices.
-              </p>
-              <p className="text-slate-400 leading-relaxed">
-                My goal is to grow as a software engineer who builds meaningful, high-quality technology solutions while continuously learning, solving challenging problems and contributing to impactful products.
-              </p>
+            <div data-depth className="glass-card depth-card p-6 md:p-8">
+              <h2 className="about-heading">About <span>Me</span></h2>
+              <p className="text-slate-300 leading-relaxed text-lg mb-6">I&apos;m Garima Singh, a Java Full Stack Developer passionate about building secure, scalable and user-friendly applications. I enjoy solving real-world problems, designing efficient systems and continuously improving my technical skills.</p>
+              <button type="button" className="btn-primary" onClick={() => setDialogOpen(true)} aria-haspopup="dialog"><span>Know More About Me <span aria-hidden="true">→</span></span></button>
 
               {/* Quick stats */}
-              <div className="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-white/5">
+              <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/5">
                 <div className="text-center">
-                  <div className="text-2xl font-bold gradient-text">5+</div>
+                  <AchievementCount value={5} inView={inView} />
                   <div className="text-sm text-slate-500 mt-1">Projects</div>
                 </div>
                 <div className="text-center min-w-0">
-                  <div className="text-2xl font-bold gradient-text">3+</div>
+                  <AchievementCount value={3} inView={inView} />
                   <div className="text-sm text-slate-500 mt-1 break-words">Programming Languages</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold gradient-text">10+</div>
+                  <AchievementCount value={10} inView={inView} />
                   <div className="text-sm text-slate-500 mt-1">Certifications</div>
                 </div>
               </div>
@@ -97,25 +89,29 @@ export default function About() {
           </motion.div>
 
           {/* Highlights Grid */}
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div>
+          <h3 className="about-expertise-heading">My Expertise</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {highlights.map((item, i) => (
               <motion.div
                 key={item.title}
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                className="glass-card p-6 group h-full hover:-translate-y-1 hover:border-neon-blue/30 hover:shadow-[0_8px_24px_rgba(34,211,238,0.1)] transition-all duration-300 motion-reduce:transform-none"
+                className="glass-card p-4 xl:p-5 group h-full hover:-translate-y-1 hover:border-neon-blue/30 transition-transform duration-200 motion-reduce:transform-none"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center text-neon-blue mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center text-neon-blue mb-3 group-hover:scale-110 transition-transform duration-300">
                   {item.icon}
                 </div>
-                <h3 className="text-white font-semibold text-lg mb-2">{item.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                <h4 className="text-white font-semibold text-base leading-snug mb-2">{item.title}</h4>
+                <p className="text-slate-400 text-[13px] leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
+          </div>
         </div>
       </div>
+      <AboutDialog open={dialogOpen} onClose={closeDialog} />
     </section>
   )
 }

@@ -71,7 +71,6 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
-  const [sending, setSending] = useState(false)
 
   const validate = () => {
     const e = {}
@@ -87,19 +86,13 @@ export default function Contact() {
     const v = validate()
     if (Object.keys(v).length > 0) { setErrors(v); return }
     setErrors({})
-    setSending(true)
     
     // Format the message for WhatsApp
     const whatsappMessage = `*New inquiry from Portfolio!*\n\n*Name:* ${form.name}\n*Email:* ${form.email}\n*Message:* ${form.message}`
     const whatsappUrl = `https://wa.me/919870712372?text=${encodeURIComponent(whatsappMessage)}`
 
-    // Simulate a brief delay for UX before opening WhatsApp
-    setTimeout(() => { 
-      setSending(false)
-      window.open(whatsappUrl, '_blank')
-      setSubmitted(true)
-      setForm({ name: '', email: '', message: '' }) 
-    }, 1000)
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    setSubmitted(true)
   }
 
   return (
@@ -151,9 +144,9 @@ export default function Contact() {
               {submitted ? (
                 <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-center py-12">
                   <div className="text-5xl mb-4">🎉</div>
-                  <h3 className="text-xl font-display font-bold text-white mb-2">Message Sent!</h3>
-                  <p className="text-slate-400">Thank you! I&apos;ll get back to you soon.</p>
-                  <button onClick={() => setSubmitted(false)} className="mt-6 text-neon-blue hover:underline text-sm">Send another</button>
+                  <h3 className="text-xl font-display font-bold text-white mb-2">Continue in WhatsApp</h3>
+                  <p className="text-slate-400">Your message is prepared. Please send it in WhatsApp to complete your inquiry.</p>
+                  <button onClick={() => setSubmitted(false)} className="mt-6 text-neon-blue hover:underline text-sm">Edit message</button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -172,8 +165,8 @@ export default function Contact() {
                     <textarea rows={4} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell me about your project..." className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-neon-blue/50 focus:ring-1 focus:ring-neon-blue/30 transition-all resize-none" />
                     {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
                   </div>
-                  <motion.button type="submit" disabled={sending} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full btn-primary justify-center disabled:opacity-50">
-                    <span className="flex items-center gap-2">{sending ? 'Sending...' : (<><HiPaperAirplane className="text-lg rotate-90" />Send Message</>)}</span>
+                  <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full btn-primary justify-center">
+                    <span className="flex items-center gap-2"><HiPaperAirplane className="text-lg rotate-90" />Send Message</span>
                   </motion.button>
                 </form>
               )}

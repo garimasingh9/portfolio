@@ -61,7 +61,7 @@ export default function Education() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-neon-blue via-neon-purple to-transparent md:-translate-x-px" />
+          <motion.div initial={{ scaleY: 0 }} animate={{ scaleY: inView ? 1 : 0 }} transition={{ duration: 0.6 }} className="absolute origin-top left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-neon-blue via-neon-purple to-transparent md:-translate-x-px" />
 
           {educationData.map((item, index) => (
             <motion.div
@@ -80,7 +80,7 @@ export default function Education() {
               <div className={`ml-14 md:ml-0 md:w-[calc(50%-2rem)] ${index % 2 === 0 ? 'md:pr-8 md:text-right' : 'md:pl-8'}`}>
                 <div className="glass-card p-6 group">
                   {/* Badge */}
-                  <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${item.color} text-white text-xs font-bold mb-4`}>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-dark-600 border border-neon-blue/20 text-neon-cyan text-xs font-bold mb-4">
                     <HiAcademicCap />
                     {item.highlight}
                   </div>

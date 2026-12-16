@@ -1,39 +1,40 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export default function CursorSpotlight() {
-  const [position, setPosition] = useState({ x: -200, y: -200 })
-  const [isVisible, setIsVisible] = useState(false)
+  const spotlight = useRef(null)
 
   useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
     const handleMouseMove = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY })
-      if (!isVisible) setIsVisible(true)
+      const x = e.clientX
+      const y = e.clientY
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        if (!spotlight.current) return
+        spotlight.current.style.background = `radial-gradient(500px circle at ${x}px ${y}px, rgba(0,212,255,.5), rgba(168,85,247,.25) 40%, transparent 70%)`
+        spotlight.current.style.opacity = '0.08'
+      })
     }
 
-    const handleMouseLeave = () => setIsVisible(false)
-    const handleMouseEnter = () => setIsVisible(true)
+    const handleMouseLeave = () => { if (spotlight.current) spotlight.current.style.opacity = '0' }
 
     window.addEventListener('mousemove', handleMouseMove)
     document.addEventListener('mouseleave', handleMouseLeave)
-    document.addEventListener('mouseenter', handleMouseEnter)
 
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('mouseleave', handleMouseLeave)
-      document.removeEventListener('mouseenter', handleMouseEnter)
     }
-  }, [isVisible])
-
-  // Hide on mobile/touch devices
-  if (typeof window !== 'undefined' && 'ontouchstart' in window) return null
+  }, [])
 
   return (
     <div
       className="cursor-spotlight"
-      style={{
-        opacity: isVisible ? 0.08 : 0,
-        background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(0, 212, 255, 0.6), rgba(168, 85, 247, 0.3) 40%, transparent 70%)`,
-      }}
+      ref={spotlight}
+      style={{ opacity: 0 }}
+      aria-hidden="true"
     />
   )
 }

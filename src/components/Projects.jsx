@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { HiExternalLink } from 'react-icons/hi'
+import { HiExternalLink, HiCode, HiDocumentText, HiServer, HiChartBar, HiShieldCheck } from 'react-icons/hi'
 import { FaGithub } from 'react-icons/fa'
 
 const projects = [
@@ -64,6 +64,8 @@ const projects = [
   },
 ]
 
+const projectIcons = [HiCode, HiDocumentText, HiServer, HiChartBar, HiShieldCheck]
+
 function ProjectLink({ url, title, live = false }) {
   const [opening, setOpening] = useState(false)
   const [pulse, setPulse] = useState(0)
@@ -93,7 +95,7 @@ function ProjectLink({ url, title, live = false }) {
       whileTap={reducedMotion ? undefined : { scale: 0.96, y: 0 }}
       variants={{ rest: { y: 0, scale: 1 }, hover: { y: -2, scale: 1.025 } }}
       transition={{ duration: 0.25 }}
-      className={`relative z-50 overflow-hidden px-4 py-2 rounded-lg border border-white/10 inline-flex items-center gap-2 text-slate-300 text-sm font-medium cursor-pointer pointer-events-auto transition-[color,background-color,border-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue ${live ? 'hover:text-neon-purple hover:border-neon-purple/60 hover:bg-neon-purple/10 hover:shadow-[0_0_18px_rgba(168,85,247,0.25)]' : 'hover:text-neon-blue hover:border-neon-blue/60 hover:bg-neon-blue/10 hover:shadow-[0_0_18px_rgba(34,211,238,0.25)]'}`}
+      className="relative z-50 overflow-hidden px-4 py-2 rounded-lg border border-white/10 inline-flex items-center gap-2 text-slate-300 text-sm font-medium cursor-pointer pointer-events-auto transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue hover:text-neon-blue hover:border-neon-blue/60 hover:bg-neon-blue/5"
     >
       {!reducedMotion && <motion.span aria-hidden="true" className="absolute inset-y-0 w-1/2 pointer-events-none bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-[-20deg]" variants={{ rest: { x: '-200%', opacity: 0 }, hover: { x: '300%', opacity: 1 } }} transition={{ duration: 0.4 }} />}
       {!reducedMotion && pulse > 0 && <motion.span key={pulse} aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-lg border border-current" initial={{ opacity: 0.6, scale: 0.8 }} animate={{ opacity: 0, scale: 1.2 }} transition={{ duration: 0.35 }} />}
@@ -105,7 +107,20 @@ function ProjectLink({ url, title, live = false }) {
 }
 
 function ProjectCard({ project, index }) {
+  const ProjectIcon = projectIcons[index]
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+  const reducedMotion = useReducedMotion()
+  const rotateX = useMotionValue(0)
+  const rotateY = useMotionValue(0)
+  const springX = useSpring(rotateX, { stiffness: 180, damping: 24 })
+  const springY = useSpring(rotateY, { stiffness: 180, damping: 24 })
+  const resetTilt = () => { rotateX.set(0); rotateY.set(0) }
+  const tilt = (event) => {
+    if (reducedMotion || event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    rotateY.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 4)
+    rotateX.set((0.5 - (event.clientY - bounds.top) / bounds.height) * 4)
+  }
 
   return (
     <motion.div
@@ -113,6 +128,9 @@ function ProjectCard({ project, index }) {
       initial={{ opacity: 0, y: 50 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: index * 0.15 }}
+      style={{ rotateX: springX, rotateY: springY, transformPerspective: 1000 }}
+      onPointerMove={tilt}
+      onPointerLeave={resetTilt}
       className="glass-card glow-border overflow-hidden group flex flex-col relative z-20 pointer-events-auto"
     >
       {/* Gradient top bar */}
@@ -122,7 +140,7 @@ function ProjectCard({ project, index }) {
         {/* Header */}
         <div className="flex flex-col mb-6 relative z-30">
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-3xl">{project.emoji}</span>
+            <span className="project-icon" aria-hidden="true"><ProjectIcon /></span>
             <div>
               <h3 className="text-2xl font-display font-bold text-white group-hover:text-neon-blue transition-colors">
                 {project.title}
@@ -172,7 +190,7 @@ function ProjectCard({ project, index }) {
           {project.tech.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 text-xs font-mono text-slate-300 bg-white/5 border border-white/5 rounded-lg"
+              className="px-3 py-1 text-xs font-mono text-slate-300 bg-white/5 border border-white/5 rounded-lg transition-colors duration-300 hover:border-neon-blue/40 hover:text-white"
             >
               {tech}
             </span>
@@ -202,7 +220,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-6 relative z-10">
+        <div className="project-grid grid lg:grid-cols-2 gap-6 relative z-10">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}

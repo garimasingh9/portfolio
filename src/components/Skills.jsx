@@ -111,9 +111,10 @@ function SkillCard({ skill, index, inView }) {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={inView ? { opacity: 1, scale: 1 } : {}}
       transition={{ duration: 0.4, delay: 0.1 + (index % 4) * 0.05 }}
-      className="relative group glass-card p-5 min-h-[96px] h-full flex items-center gap-4 hover:border-neon-blue/40 hover:bg-neon-blue/5 transition-all cursor-default"
+      className="h-full"
     >
-      <div className={`text-3xl flex-none group-hover:scale-110 transition-transform duration-300 drop-shadow-lg ${skill.iconColor}`}>
+      <div data-depth className="depth-card skill-depth relative group p-5 min-h-[96px] h-full flex items-center gap-4 cursor-default">
+      <div className={`depth-icon text-3xl flex-none group-hover:scale-110 transition-transform duration-300 drop-shadow-lg ${skill.iconColor}`}>
         <Icon />
       </div>
       <div className="min-w-0">
@@ -121,9 +122,10 @@ function SkillCard({ skill, index, inView }) {
         <p className="text-xs text-slate-400 font-mono mt-0.5">{skill.level}</p>
       </div>
 
-      <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-max max-w-[200px] text-center px-3 py-2 bg-slate-800 text-slate-200 text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl border border-white/10 hidden sm:block">
+      <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-max max-w-[200px] text-center px-3 py-2 bg-dark-600 text-slate-200 text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl border border-white/10 hidden sm:block">
         {skill.category}
-        <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-slate-800 rotate-45 border-r border-b border-white/10" />
+        <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-dark-600 rotate-45 border-r border-b border-white/10" />
+      </div>
       </div>
     </motion.div>
   )
@@ -192,7 +194,7 @@ export default function Skills() {
         <div className="mb-20">
           <div className="flex items-center gap-3 mb-8">
             <HiOutlineTerminal className="text-2xl text-neon-purple" />
-            <h3 className="text-2xl font-display font-bold text-white">Technical Arsenal</h3>
+            <h3 className="text-2xl font-display font-bold text-white">Technical Skills</h3>
           </div>
 
           <div className="space-y-12">

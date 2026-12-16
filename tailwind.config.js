@@ -13,17 +13,17 @@ export default {
       },
       colors: {
         neon: {
-          blue: '#00d4ff',
-          purple: '#a855f7',
-          pink: '#ec4899',
-          cyan: '#22d3ee',
+          blue: '#C98B58',
+          purple: '#C98B58',
+          pink: '#E9AC78',
+          cyan: '#F4C28E',
         },
         dark: {
-          900: '#0a0a0f',
-          800: '#0f0f1a',
-          700: '#161625',
-          600: '#1e1e30',
-          500: '#2a2a40',
+          900: '#121110',
+          800: '#181614',
+          700: '#1C1917',
+          600: '#25201C',
+          500: '#2D251F',
         },
       },
       animation: {
